@@ -1,5 +1,3 @@
-# API design and Workflow
-
 The POS application will consist out of two parts: the client application (Electron app) and the server application (Django app).
 
 ## Terminals
@@ -15,11 +13,20 @@ Once a terminal is configured (has to be done once, see [terminals](#terminals))
 
 This screen will feature a button to close the session as well. The closing user has to enter their name, as well as the total amounts of the PIN terminals (currently haven't thought out how to make this more generic than just two fixed inputs (specific to our case)). When the user presses close, a ticket is printed with all totals.
 
-## Orders
-New order when no sessions is active gets denied.
+Sessions can be reviewed and exported in the admin area.
 
-- custom lines
-- store price of line
+## Orders
+
+Orders will at least have the following fields:
+```
+- Session ID
+- Payment Method
+- Order lines
+  + Product lines (but with a copy of the price/description etc.)
+  + Custom product lines
+```
+
+All interactions for creating orders is done on the client side. Only the complete order, including the payment method, gets sent to the backend.
 
 ## Events
 Events can be managed through the admin area. Events can be retrieved by the client using the API. Examples of events are: EatingOUT, movie night, Outsite, MIXUP, etc.
