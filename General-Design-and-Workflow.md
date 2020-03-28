@@ -28,6 +28,8 @@ Orders will at least have the following fields:
 
 All interactions for creating orders is done on the client side. Only the complete order, including the payment method, gets sent to the backend.
 
+_Maybe we need to add an undo last order method or something, to allow for corrections. However, this can be done in a later stage._
+
 ## Events
 Events can be managed through the admin area. Events can be retrieved by the client using the API. Examples of events are: EatingOUT, movie night, Outsite, MIXUP, etc.
 
